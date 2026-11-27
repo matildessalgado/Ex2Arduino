@@ -2,6 +2,8 @@
 
 #define NUM_LEDS 30
 #define PIN_SOM A0
+#define BRILHO_BASE 15   // luz de fundo entre batidas (0 a 100)
+#define QUEDA 75         // velocidade a que a luz desce (mais baixo = mais rápido)
 
 // ---------- FITA (pino 6, Arduino Uno a 16 MHz) ----------
 static inline __attribute__((always_inline)) void enviarByte(uint8_t b) {
@@ -23,11 +25,11 @@ static inline __attribute__((always_inline)) void enviarByte(uint8_t b) {
   );
 }
 
-// Acende "acesos" LEDs (a contar do início) com a cor r, g, b
-void desenhar(int acesos, int r, int g, int b) {
+// modo 0 = todos os LEDs acesos, modo 1 = um sim, um não
+void desenhar(int modo, int r, int g, int b) {
   noInterrupts();
   for (int i = 0; i != NUM_LEDS; i++) {
-    if (acesos > i) {
+    if (modo == 0 || i % 2 == 0) {
       enviarByte(g); enviarByte(r); enviarByte(b);
     } else {
       enviarByte(0); enviarByte(0); enviarByte(0);
@@ -52,9 +54,9 @@ int lerNivel() {
 
 // ---------- VARIÁVEIS ----------
 int media = 0;                 // média recente do som
-int brilho = 0;                // de 0 a 100, vai descendo depois de cada batida
+int brilho = BRILHO_BASE;      // de 0 a 100
 int cor = 0;                   // 0 rosa, 1 roxo, 2 laranja, 3 amarelo
-int acesos = 0;                // quantos LEDs estão acesos
+int modo = 0;                  // 0 = fita toda, 1 = LEDs alternados
 unsigned long ultimaBatida = 0;
 
 void setup() {
@@ -75,11 +77,11 @@ void loop() {
     ultimaBatida = millis();
     brilho = 100;
 
-    // batida forte acende a fita toda, batida fraca só metade
+    // batida forte acende a fita toda, batida fraca um LED sim, um não
     if (nivel > media * 2 + 10) {
-      acesos = 30;
+      modo = 0;
     } else {
-      acesos = 15;
+      modo = 1;
     }
 
     // a cor depende da força da batida
@@ -94,11 +96,10 @@ void loop() {
     }
 
   } else {
-    // sem batida, a luz apaga devagar
-    if (brilho > 3) {
-      brilho = brilho * 85 / 100;
-    } else {
-      brilho = 0;
+    // sem batida, a luz desce depressa até à luz de fundo
+    brilho = brilho * QUEDA / 100;
+    if (BRILHO_BASE > brilho) {
+      brilho = BRILHO_BASE;
     }
   }
 
@@ -122,5 +123,5 @@ void loop() {
   g = g * brilho / 100;
   b = b * brilho / 100;
 
-  desenhar(acesos, r, g, b);
+  desenhar(modo, r, g, b);
 }
