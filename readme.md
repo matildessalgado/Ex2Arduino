@@ -1,17 +1,99 @@
-1. Conceito e motivação
-O projeto consiste no desenvolvimento de um objeto luminoso interativo, capaz de reagir ao ritmo e às batidas da música através de luzes LED que alteram a sua cor e intensidade. A motivação parte do nosso interesse comum por concertos e pela sua componente visual. Procuramos explorar a forma como a música pode ser traduzida através da luz, criando uma experiência audiovisual dinâmica e uma interação entre pessoa, objeto e ambiente.
-Foi por isso, pensado para ser utilizado em concertos, especialmente durante DJ sets, com uma vertente instalativa e de grandes dimensões. Queremos, como representado nos nossos vídeos, construir estruturas circulares mais complexas suspensas.
-Pretendemos criar uma correspondência entre o ritmo e a intensidade musical e o comportamento da luz, transformando estímulos sonoros numa experiência visual.
 
-2. Referências artísticas e visuais
-As referências selecionadas exploram diferentes relações entre luz, espaço, música, movimento e experiência sensorial.
-* Moullinex — MXGPU: Relação entre música eletrónica, ritmo e luz.
-* Cerith Wyn Evans — Forms in Space… by Light (in Time): Exploração da luz enquanto elemento espacial e temporal.
-* S=U=T=R=A (2017): Referência para a utilização artística da luz.
-* Anthony McCall — Solid Light: Exploração da luz como matéria escultórica.
-* Anyma: Integração de música eletrónica, projeções e ambientes visuais imersivos.
-* Coldplay: Utilização de pulseiras luminosas interativas que sincronizam com a música, envolvendo o público na experiência visual dos concertos na tour mundial “Music of the Spheres.”
-Estas referências orientam a identidade visual e conceptual do projeto, explorando a luz como elemento expressivo e complementar à música.
 
-A captação de som é o Input e o Arduino funciona como o cérebro do projeto, recebendo e processando os dados do sensor. Através de um algoritmo, interpreta a intensidade sonora e determina a resposta dos LEDs.
-O output consiste num conjunto de LEDs que reagem à música em tempo real, alterando as cores, a intensidade e os padrões luminosos de acordo com o ritmo e as batidas.
+[Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+Fotografia principal do protótipo
+
+Dupla: Adriana Graveiro e Matilde Salgado
+Turma: [J
+Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27
+
+a) Conceito / Motivação
+
+[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+
+b) Referências
+
+[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+
+Autor / título da obra — [o que se retira desta referência]
+Autor / título da obra — [o que se retira desta referência]
+Referência visual
+
+c) Inputs / Outputs
+
+Componentes
+
+Componente	Quantidade	Função no projeto	Input / Output
+Arduino UNO	1	Microcontrolador (MCU)	—
+[ex.: LDR + resistência 10 kΩ]	[1]	[o que sente]	Input
+[ex.: LED + resistência 220 Ω]	[1]	[o que faz]	Output
+[ex.: breadboard, fios, cabo USB]	[—]	[ligações e alimentação]	—
+Ligação ao computador (se existir)
+
+[Apagar esta secção se o projeto não usar o computador.]
+
+Sentido	O que circula pela porta série	Exemplo
+Computador → Arduino (input)	[ex.: tecla premida, volume do microfone, dados da webcam]	[o que provoca no objeto]
+Arduino → Computador (output)	[ex.: valor do sensor enviado com Serial.println()]	[o que aparece no ecrã / projetor / som]
+Sketch p5.js: [link para o repositório]
+GitHub Pages: [link para a página]
+Esquema do circuito
+
+[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
+
+Esquema do circuito
+
+Pino do Arduino	Ligado a
+[A0]	[sinal do LDR]
+[13]	[LED]
+5V / GND	[alimentação]
+d) MCU + Algoritmo
+
+Como funciona
+
+[Explicar a lógica: o que acontece no setup() (uma vez) e a cada volta do loop(). Pode ser texto, fluxograma ou pseudocódigo.]
+
+SE [condição, ex.: valor do sensor < limiar]
+ENTÃO [ação, ex.: liga o LED]
+SENÃO [ação, ex.: desliga o LED]
+Calibração
+
+[Valores lidos no Serial Monitor e limiares escolhidos.]
+
+Situação	Valor lido
+[ex.: luz ambiente]	[ ]
+[ex.: sensor tapado]	[ ]
+Limiar escolhido	[ ]
+Código
+
+O código está em src/main.cpp (projeto PlatformIO) e está comentado.
+
+e) Referências técnicas
+
+[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
+
+Título do tutorial / projeto — [o que foi aproveitado: circuito, parte do código, biblioteca…]
+Título do tutorial / projeto — [o que foi aproveitado]
+Registo do protótipo
+
+[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+
+Protótipo em uso
+
+Vídeo: 
+
+Processo
+
+[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
+
+Iteração 1: [ ]
+Iteração 2: [ ]
+Uso de IA
+
+[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+
+Como reproduzir este projeto:
+Clonar o repositório e abri-lo no VSCode com a extensão PlatformIO (PIO Home → Projects → Add Existing).
+Montar o circuito segundo o esquema.
+Ligar o Arduino por USB e fazer Upload.
+Abrir o Serial Monitor (9600 baud) para ver os valores lidos.
