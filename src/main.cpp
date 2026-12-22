@@ -2,10 +2,11 @@
 
 #define NUM_LEDS 30
 #define PIN_SOM A0
-#define BRILHO_BASE 15   // luz de fundo entre batidas (0 a 100)
+#define BRILHO_BASE 50   // luz mínima entre batidas (0 a 100)
 #define QUEDA 75         // velocidade a que a luz desce (mais baixo = mais rápido)
+#define FILTRO 0.1       // filtro de graves: mais baixo = só os graves mais fundos (0.05 a 0.2)
+#define MARGEM 3.0       // ruído mínimo para contar como batida
 
-// ---------- FITA (pino 6, Arduino Uno a 16 MHz) ----------
 static inline __attribute__((always_inline)) void enviarByte(uint8_t b) {
   uint8_t n = 8;
   asm volatile(
@@ -39,21 +40,26 @@ void desenhar(int modo, int r, int g, int b) {
   delay(1);
 }
 
-// ---------- SOM ----------
-// Diferença entre o valor mais alto e o mais baixo do som (cerca de 17 ms)
-int lerNivel() {
-  int minimo = 1023;
-  int maximo = 0;
-  for (int k = 0; k != 150; k++) {
+// ---------- SOM (só graves) ----------
+float f1 = 0;   // primeiro filtro
+float f2 = 0;   // segundo filtro
+
+// Mede a força dos graves durante cerca de 24 ms
+float lerNivel() {
+  float minimo = 5000;
+  float maximo = -5000;
+  for (int k = 0; k != 200; k++) {
     int v = analogRead(PIN_SOM);
-    if (minimo > v) minimo = v;
-    if (v > maximo) maximo = v;
+    f1 = f1 + (v - f1) * FILTRO;    // deixa passar só os sons graves
+    f2 = f2 + (f1 - f2) * FILTRO;   // repete para cortar melhor os agudos
+    if (minimo > f2) minimo = f2;
+    if (f2 > maximo) maximo = f2;
   }
   return maximo - minimo;
 }
 
 // ---------- VARIÁVEIS ----------
-int media = 0;                 // média recente do som
+float media = 0;               // média recente dos graves
 int brilho = BRILHO_BASE;      // de 0 a 100
 int cor = 0;                   // 0 rosa, 1 roxo, 2 laranja, 3 amarelo
 int modo = 0;                  // 0 = fita toda, 1 = LEDs alternados
@@ -62,41 +68,43 @@ unsigned long ultimaBatida = 0;
 void setup() {
   pinMode(6, OUTPUT);
   digitalWrite(6, LOW);
+  f1 = analogRead(PIN_SOM);
+  f2 = f1;
 }
 
 void loop() {
-  int nivel = lerNivel();
+  float nivel = lerNivel();
 
-  // média móvel: acompanha o volume da música
-  media = (media * 19 + nivel) / 20;
+  // média móvel: acompanha o volume dos graves
+  media = media * 0.95 + nivel * 0.05;
 
-  // há batida se o som passar claramente a média
+  // há batida se os graves passarem claramente a média
   // e se já passaram 150 ms desde a última batida
-  if (nivel > media + media / 2 + 10 && millis() - ultimaBatida > 150) {
+  if (nivel > media * 1.5 + MARGEM && millis() - ultimaBatida > 150) {
 
     ultimaBatida = millis();
     brilho = 100;
 
     // batida forte acende a fita toda, batida fraca um LED sim, um não
-    if (nivel > media * 2 + 10) {
+    if (nivel > media * 2 + MARGEM) {
       modo = 0;
     } else {
       modo = 1;
     }
 
     // a cor depende da força da batida
-    if (nivel > media * 3 + 10) {
+    if (nivel > media * 3 + MARGEM) {
       cor = 3;          // muito forte: amarelo
-    } else if (nivel > media * 2 + 10) {
+    } else if (nivel > media * 2 + MARGEM) {
       cor = 2;          // forte: laranja
-    } else if (nivel > media + media / 2 + 30) {
+    } else if (nivel > media * 1.5 + MARGEM * 3) {
       cor = 1;          // média: roxo
     } else {
       cor = 0;          // fraca: rosa
     }
 
   } else {
-    // sem batida, a luz desce depressa até à luz de fundo
+    // sem batida, a luz desce até à luz mínima e fica aí
     brilho = brilho * QUEDA / 100;
     if (BRILHO_BASE > brilho) {
       brilho = BRILHO_BASE;
