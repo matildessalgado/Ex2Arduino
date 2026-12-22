@@ -2,6 +2,7 @@
 
 **Computação Física | Turma J**
 Matilde Salgado e Adriana Graveiro
+![Canvas](canvas.jpg)
 
 ## 1. Conceito e motivação
 
@@ -42,12 +43,11 @@ Estas referências contribuem para a identidade visual e conceptual do projeto, 
 ## 4. Esquema do circuito
 
 | Componente | Ligação no shield | Função |
-| --- | --- | --- |
 | Grove Sound Sensor | Ficha A0 | Envia o sinal sonoro (entrada analógica) |
 | Fita Grove WS2813 | Ficha D6 | Recebe os dados das cores (pino digital 6) |
 | Alimentação | USB do computador, 5 V | Alimenta o Arduino, o sensor e a fita |
 
-
+![Esquema](circuito.jpg)
 
 ## 5. MCU + Algoritmo
 
@@ -64,7 +64,7 @@ O Arduino funciona como o cérebro do projeto, recebendo e processando os dados 
 ### Resposta da luz
 
 | Som | Resposta da fita |
-| --- | --- |
+
 | Batida forte nos graves | A fita toda acende em rosa |
 | Batida fraca nos graves | Acendem os LEDs alternados (um sim, um não), em rosa |
 | Acento nos agudos | Um trecho de 6 LEDs acende em amarelo, numa posição diferente de cada vez |
@@ -77,7 +77,7 @@ O sensor devolve valores analógicos de 0 a 1023. O código não usa o valor dir
 Os limiares foram ajustados por tentativa e erro ao longo de várias versões do código, observando como a fita reagia à música. Não foi possível registar os valores lidos no Serial Monitor antes da entrega, por isso os limiares abaixo são os usados no código e devem ser recalibrados com o sensor no local de utilização. Os valores finais usados no código são:
 
 | Parâmetro | Valor | Significado |
-| --- | --- | --- |
+
 | Margem dos graves | 3,0 | Ruído mínimo para contar como batida |
 | Limite da batida | 1,5 × a média | Os graves têm de passar 1,5 vezes a média recente |
 | Limite da batida forte | 2 × a média | A fita toda acende em vez dos LEDs alternados |
@@ -98,7 +98,7 @@ Os limiares foram ajustados por tentativa e erro ao longo de várias versões do
 ![Esboço 1](Esboço1.jpeg)
 ![Esboço 2](Esboço2.jpeg)
 
-
+videos https://drive.google.com/drive/folders/1aNo-3C8Yd-k2Jw561uYsYZpt8mwq7ZAX?usp=sharing
 
 ## 8. Processo
 
@@ -112,5 +112,5 @@ O projeto foi desenvolvido de forma independente, sem articulação com o (com)F
 
 ## 9. Uso de Inteligência Artificial
 
-Usámos o Claude (Anthropic) para organizar as ideias do projeto, escolher os componentes e consultar a documentação da Seeed Studio, para escrever o código Arduino (incluindo o envio de dados à fita sem biblioteca e a deteção de batidas com filtro de graves) e para resolver erros de compilação e de envio. 
+Usámos o Claude (Anthropic) para organizar as ideias do projeto, escolher os componentes e consultar a documentação da Seeed Studio, para escrever o código Arduino e para nos ajudar a resolver erros de compilação e de envio. 
 As decisões sobre o conceito, as cores e o comportamento da luz foram nossas, e o código foi totalmente testado e ajustado por nós.
